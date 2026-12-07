@@ -1,0 +1,11 @@
+# Safe defaults when running `streamlit run src/app.py` directly.
+# `python src/app.py --host ... --port ...` passes the same settings on the command line.
+[client]
+showErrorDetails = "none"
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true

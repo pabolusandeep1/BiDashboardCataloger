@@ -1,0 +1,32 @@
+# Copy to data/overrides.yaml (gitignored) and edit. Never commit the real file.
+#
+# overrides: confirm or correct fields on automatically discovered records.
+#   match by `source_url` (exact URL shown in the hub) or `id` (shown in the Inspect tab).
+#   Only these fields can be set: title, program, division, access_scope, data_summary,
+#   filters_detected, lowest_geography, date_info, notes.
+#   Automated values are kept (shown as "Automated values replaced by overrides") and the
+#   next scrape still updates them underneath your override.
+#
+# internal_dashboards: entries the crawler cannot see (Internal-Only by default).
+#   Leave a field out rather than guessing; it will display as "Not detected".
+
+overrides:
+  - match:
+      source_url: "https://example.invalid/replace-with-a-url-from-the-hub"
+    set:
+      division: "Replace with the confirmed division name"
+      lowest_geography: County
+      filters_detected: "county; month; program type"
+    confirmed_by: "Name, Title"
+
+internal_dashboards:
+  - title: "Replace with the internal report title"
+    program: "Replace with program"
+    access_scope: Internal-Only
+    source_url: ""            # optional for Internal-Only items
+    data_summary: "What the report shows"
+    filters_detected: "region; quarter"
+    lowest_geography: Region
+    date_info: "Refreshed monthly"
+    added_utc: "2026-12-01"   # optional: when the entry was added
+    confirmed_by: "Name, Title"

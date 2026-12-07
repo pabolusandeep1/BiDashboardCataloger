@@ -1,0 +1,12 @@
+requests>=2.31
+beautifulsoup4>=4.12
+PyYAML>=6.0
+numpy>=1.26
+pandas>=2.1
+streamlit>=1.40
+truststore>=0.9      # verify TLS with the OS certificate store (some state servers omit intermediates)
+pytest>=8.0
+
+# Optional extras
+# playwright>=1.45           # --render: JS-rendered pages + BI dashboard text; then `python -m playwright install chromium`
+# sentence-transformers>=3.0 # higher-quality embeddings; model must be cached locally (no implicit download)
