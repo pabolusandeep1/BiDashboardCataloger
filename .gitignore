@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Iowa HHS Master Dashboard Hub -------------------------------------------
+# Scraped snapshots, history, overrides, and vector embeddings stay LOCAL only.
+data/
+# CSV review exports contain scraped catalog content too.
+exports/

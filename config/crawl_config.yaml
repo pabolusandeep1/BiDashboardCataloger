@@ -1,0 +1,106 @@
+# Crawl configuration for the Iowa HHS Master Dashboard Hub.
+# Only the seed URLs below are used as starting points; every other URL in the
+# catalog must be discovered in fetched/rendered content (never guessed).
+
+seeds:
+  - https://hhs.iowa.gov/dashboard_welcome
+  - https://hhs.iowa.gov/about/data-reports
+  - https://hhs.iowa.gov/about/data-reports/medicaid-reports
+
+# HTML pages are only fetched and followed on these hosts.
+allowed_crawl_domains:
+  - hhs.iowa.gov
+
+# Internal (allowed-domain) links are followed when their path starts with one
+# of these prefixes OR their URL/anchor text contains a follow keyword.
+follow_path_prefixes:
+  - /about/data-reports
+  - /dashboard
+follow_keywords:
+  - dashboard
+  - tracking portal
+  - data explorer
+
+max_depth: 2          # seeds are depth 0
+max_pages: 150        # hard cap on HTML pages fetched per run
+request_delay_seconds: 0.5
+timeout_seconds: 20
+respect_robots_txt: true
+user_agent: "IowaHHSDashboardHub/1.0 (+catalog crawler; read-only)"
+
+# Check HTTP status / frame headers of discovered BI dashboard URLs.
+check_dashboard_links: true
+max_dashboard_link_checks: 400
+
+# Hosts treated as BI / dashboard platforms (substring match on hostname).
+bi_host_patterns:
+  powerbigov.us: Power BI
+  powerbi.com: Power BI
+  tableau.com: Tableau
+  arcgis.com: ArcGIS
+  qlikcloud.com: Qlik
+  lookerstudio.google.com: Looker Studio
+  datastudio.google.com: Looker Studio
+  domo.com: Domo
+  data.iowa.gov: Iowa Open Data (Socrata)
+  data.idph.state.ia.us: Tableau
+  
+# URL path patterns (regex) that identify BI views on any host.
+bi_url_patterns:
+  "/views/[^/]+/[^/?]+": Tableau
+
+# Anchor texts too generic to be a title; the nearest section heading is used instead.
+generic_anchor_texts:
+  - view data visualization
+  - view dashboard
+  - view the dashboard
+  - click here
+  - here
+  - learn more
+  - view data
+
+# Never catalog links to these hosts as data portals (videos / social media).
+exclude_hosts:
+  - youtube.com
+  - youtu.be
+  - vimeo.com
+  - facebook.com
+  - twitter.com
+  - x.com
+  - linkedin.com
+  - instagram.com
+
+# Non-BI external links are cataloged when the anchor text contains one of these.
+external_portal_keywords:
+  - dashboard
+  - data explorer
+  - tracking portal
+  - data portal
+
+# On these pages, the nearest section heading above an embed names its program.
+program_heading_pages:
+  - https://hhs.iowa.gov/dashboard_welcome
+
+# Program vocabulary: a program is assigned only when one of these phrases
+# appears verbatim in the item's own verified text (title/section/parent title).
+# Headings harvested from program_heading_pages are added automatically.
+program_vocabulary:
+  - Medicaid
+  - Child Care
+  - Child Protection
+  - Child Support
+  - Child Welfare
+  - Dependent Adult Abuse
+  - SNAP
+  - FIP
+  - Nursing Home
+  - Behavioral Health
+  - Public Health
+  - Environmental Health
+  - WIC
+  - Aging
+  - Disability
+  - Hawki
+  - BRFSS
+  - Behavioral Risk Factor Surveillance System
+  - Healthy Iowans
